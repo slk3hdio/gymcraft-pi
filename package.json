@@ -1,0 +1,41 @@
+{
+  "name": "gymcraft-pi",
+  "version": "0.1.0",
+  "description": "GymCraft Pi 扩展",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "pi": {
+    "extensions": ["./dist/index.js"]
+  },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "test": "npm run build && node --test --test-timeout=30000 tests/*.test.mjs",
+    "test:host": "npm run build && node tests/real/pi-rpc.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "nunjucks": "^3.2.4",
+    "smol-toml": "^1.9.1",
+    "typebox": "1.3.27"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.27.0",
+    "gymcraft": "file:../withme/src/main/typescript",
+    "gymcraft-llm": "file:../gymcraft-llm",
+    "typescript": "~5.9.3"
+  }
+}
