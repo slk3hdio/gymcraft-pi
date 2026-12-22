@@ -52,3 +52,10 @@ npm pack
 ```
 
 测试使用模拟 Pi API 和真实本地模拟 gRPC 服务，覆盖授权、重启动空间刷新、终局、双工具列表隔离和会话释放，无需模型密钥或 Minecraft 服务器。`npm run test:host` 另外启动 Pi 1.10.0 的真实 RPC 循环，以脚本模型完成两次授权、一次 Reset、一次 Step 和一次 CloseSession。
+
+## 发布
+
+- 推送到 `master` 或提交 PR 时，[CI 工作流](.github/workflows/ci.yml) 会把相邻的 `slk3hdio/gymcraft` 与 `slk3hdio/gymcraft-llm` 检出到 `deps/` 并链接成锁文件期望的同级目录，在 Node.js 22 下构建两个本地依赖后执行 `npm ci` 与 `npm test`。
+- 发布时先更新 `package.json` 的 `version` 并提交，再推送同名标签：`git tag v0.1.1 && git push origin v0.1.1`。[Release 工作流](.github/workflows/release.yml) 校验 tag 与 `package.json` 版本一致后重新测试、打包，发布到 npm，并创建附带 `.tgz` 与 `SHA256SUMS.txt` 的 GitHub Release。
+- npm 发布默认使用 OIDC Trusted Publishing，仓库无需长期 token（npmjs.com 已登记仓库 `slk3hdio/gymcraft-pi`、workflow `release.yml`）；若仓库设置了 `NPM_TOKEN` secret 则优先使用它，仅用于首次引导发布。
+

@@ -1,6 +1,6 @@
 {
   "name": "gymcraft-pi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GymCraft Pi 扩展",
   "repository": {
     "type": "git",
@@ -17,10 +17,17 @@
     "./package.json": "./package.json"
   },
   "pi": {
-    "extensions": ["./dist/index.js"]
+    "extensions": [
+      "./dist/index.js"
+    ]
   },
-  "files": ["dist", "README.md"],
-  "engines": { "node": ">=22" },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && node scripts/build.mjs",
