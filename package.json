@@ -49,8 +49,8 @@
     "@earendil-works/pi-coding-agent": "1.10.0",
     "@types/node": "^22.20.8",
     "esbuild": "^0.27.0",
-    "gymcraft": "file:../withme/src/main/typescript",
-    "gymcraft-llm": "file:../gymcraft-llm/packages/typescript",
+    "gymcraft": "^1.4.0",
+    "gymcraft-llm": "^0.1.1",
     "typescript": "~5.9.3"
   }
 }
